@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#285344" />
+  <title>Craft Lab – Christmas Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snow snow-one">✦</div><div class="snow snow-two">❄</div><div class="snow snow-three">✧</div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🎁</div><div><h1>Craft Lab</h1><span>Christmas Edition</span></div></div>
+    <div class="header-actions"><span class="season-pill">❄ Winter crafting season</span><button class="ghost-btn" id="adminOpenBtn">⚙ Admin</button></div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="คลังสูตร">
+      <div class="sidebar-head"><div><span class="eyebrow">RECIPE LIBRARY</span><h2>คลังสูตรทั้งหมด</h2></div><span class="count-badge" id="recipeCount">0</span></div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="recipe-list" id="recipeList"></div>
+      <div class="tip-card"><span class="tip-icon">🍬</span><div><strong>Crafting tip</strong><p>มีวัตถุดิบแล้วเท่าไหร่ ใส่ได้เลย ยอดเงินจะอัปเดตทันที</p></div></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div><span class="eyebrow">CRAFTING STATION</span><h2 id="recipeTitle">ไม้+1</h2><p id="recipeSubtitle">สูตรคราฟต์ไอเทมประจำเทศกาล</p></div>
+        <div class="quantity-control"><span>จำนวนที่ต้องการคราฟต์</span><div class="stepper"><button id="minusBtn" aria-label="ลดจำนวน">−</button><output id="craftQuantity">10</output><button id="plusBtn" aria-label="เพิ่มจำนวน">+</button></div></div>
+      </div>
+
+      <div class="total-card"><div class="total-decoration">🎄</div><div class="total-main"><span class="total-label">เงินที่ต้องใช้ทั้งหมด</span><strong id="grandTotal">฿695,000</strong><small id="totalHint">สำหรับการคราฟต์ 10 ชิ้น · ไม่มีวัตถุดิบในคลัง</small><small id="singleTotal">ถ้า 1 ชุด: ฿69,500</small></div><div class="sale-summary"><label>ราคาขายรวม<input id="salePrice" type="number" min="0" placeholder="เช่น 800000"></label><div class="profit-row"><span>กำไรรวม</span><strong id="profitTotal">฿0</strong></div></div><div class="total-sparkle">✦</div></div>
+
+      <div class="section-bar"><div><span class="eyebrow">MATERIALS CHECKLIST</span><h3>วัตถุดิบที่ต้องใช้</h3></div><div class="legend"><span><i class="dot green"></i>ต้องใช้ทั้งหมด</span><span><i class="dot pink"></i>มีแล้ว</span><span><i class="dot red"></i>ขาด</span></div></div>
+      <div class="table-card"><div class="table-scroll"><table><thead><tr><th>ชื่อวัตถุดิบ</th><th>ใช้ต่อ 1 ชิ้น</th><th class="needed-head">ต้องใช้ทั้งหมด</th><th class="have-head">มีแล้ว</th><th>ขาด</th><th>ราคาต่อหน่วย</th><th>เงินที่ต้องใช้</th></tr></thead><tbody id="materialsBody"></tbody><tfoot><tr><td colspan="6">ยอดรวมทั้งหมด</td><td id="tableTotal">฿695,000</td></tr></tfoot></table></div><div class="empty-state" id="emptyState" hidden>ยังไม่มีวัตถุดิบในสูตรนี้</div></div>
+      <p class="save-note">✦ ข้อมูลจำนวนที่มีแล้วจะจำไว้ในเครื่องนี้อัตโนมัติ</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="adminModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminHeading"><button class="modal-close" data-close="adminModal">×</button><div id="loginView"><span class="eyebrow">CRAFT LAB CONTROL ROOM</span><h2 id="adminHeading">เข้าสู่ระบบ Admin</h2><p class="modal-subtitle">จัดการสูตร วัตถุดิบ และราคากลางของคลัง</p><p class="form-message">ระบบ Admin ต้องเชื่อมต่อ Authentication ฝั่ง server ก่อนใช้งาน</p><button class="primary-btn full" id="loginBtn">เข้าสู่ระบบ <span>→</span></button><p class="form-message" id="loginMessage"></p></div><div id="adminView" hidden><div class="admin-heading"><div><span class="eyebrow">ADMIN MODE</span><h2>จัดการ Craft Lab</h2></div><button class="text-btn" id="logoutBtn">ออกจากระบบ</button></div><div class="admin-tabs"><button class="admin-tab active" data-panel="recipesPanel">สูตรคราฟต์</button><button class="admin-tab" data-panel="ingredientsPanel">คลังวัตถุดิบกลาง</button><button class="admin-tab" data-panel="categoriesPanel">หมวดหมู่สูตร</button></div><div id="recipesPanel" class="admin-panel"></div><div id="ingredientsPanel" class="admin-panel" hidden></div><div id="categoriesPanel" class="admin-panel" hidden></div></div></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
