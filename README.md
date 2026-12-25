@@ -8,7 +8,7 @@
 
 ## Admin
 
-ระบบ Admin ต้องเชื่อมต่อระบบ Authentication ฝั่ง server ก่อนใช้งานจริง
+ระบบ Admin ใช้ MongoDB และค่าตั้งต้นใน `.env` โดยคัดลอก `.env.example` เป็น `.env` แล้วใส่ `MONGODB_URI`, `MONGODB_DB`, `ADMIN_USERNAME` และ `ADMIN_PASSWORD` ก่อนรัน `npm run dev`
 
 ข้อมูลสูตร ราคาวัตถุดิบ และจำนวนที่มีแล้วจะบันทึกใน `localStorage` ของเบราว์เซอร์
 
